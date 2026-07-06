@@ -1,0 +1,14 @@
+[package]
+name = "helm_mandate"
+edition = "2024.beta"
+license = "Apache-2.0"
+# Deployed to Sui TESTNET (Seal MPC is only available on testnet / mainnet).
+# Holds the Helm treasury mandate: the on-chain policy limits and the
+# `seal_approve` predicate the Seal MPC committee dry-runs before releasing the
+# treasury's sealed spend key. Decoupled from the devnet Contra flow.
+
+[dependencies]
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/testnet" }
+
+[addresses]
+helm_mandate = "0x0"

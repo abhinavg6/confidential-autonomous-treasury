@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================= *
+ * Theme tokens. Two first-class surfaces — light and dark — each
+ * designed on its own, not one dimmed into the other. Every color
+ * is a token so both themes stay consistent (PRD §8).
+ * ============================================================= */
+
+:root {
+	/* Structure — cool near-whites and soft grays */
+	--canvas: #f5f6f8;
+	--surface: #eef0f4;
+	--card: #ffffff;
+	--raised: #ffffff;
+	--line: rgba(17, 24, 39, 0.08);
+	--line-strong: rgba(17, 24, 39, 0.16);
+
+	--ink: #0f172a;
+	--ink-soft: #334155;
+	--ink-muted: #64748b;
+	--ink-faint: #94a3b8;
+	--ink-invert: #f8fafc;
+
+	/* Brand — deep institutional blue primary, teal secondary */
+	--accent: #1d4ed8;
+	--accent-ink: #1e40af;
+	--accent-soft: #eaf0ff;
+	--accent-line: rgba(29, 78, 216, 0.24);
+	--secondary: #0d9488;
+	--secondary-soft: #e6f6f3;
+
+	/* Semantic states */
+	--positive: #047857;
+	--positive-soft: #e7f6ef;
+	--warn: #b45309;
+	--warn-soft: #fdf3e3;
+	--danger: #b91c1c;
+	--danger-soft: #fdeaea;
+
+	/* Encrypted (locked, recedes) vs revealed (a real figure) */
+	--cipher: #aab2c0;
+	--cipher-soft: #eceef2;
+	--reveal: #0f766e;
+	--reveal-soft: #e6f6f3;
+
+	/* Seal mandate states */
+	--mandate-active: #047857;
+	--mandate-active-soft: #e7f6ef;
+	--mandate-dark: #64748b;
+	--mandate-dark-soft: #eef0f4;
+
+	--shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+	--shadow-pop: 0 8px 30px rgba(15, 23, 42, 0.12);
+}
+
+.dark {
+	/* Deep desaturated slate, not pure black */
+	--canvas: #0b1120;
+	--surface: #0f172a;
+	--card: #131c2e;
+	--raised: #1a2438;
+	--line: rgba(148, 163, 184, 0.14);
+	--line-strong: rgba(148, 163, 184, 0.26);
+
+	--ink: #e9eef6;
+	--ink-soft: #c2cbda;
+	--ink-muted: #93a0b5;
+	--ink-faint: #6b7892;
+	--ink-invert: #0b1120;
+
+	--accent: #6492f0;
+	--accent-ink: #93b4f6;
+	--accent-soft: rgba(100, 146, 240, 0.14);
+	--accent-line: rgba(100, 146, 240, 0.34);
+	--secondary: #2dd4bf;
+	--secondary-soft: rgba(45, 212, 191, 0.13);
+
+	--positive: #34d399;
+	--positive-soft: rgba(52, 211, 153, 0.13);
+	--warn: #fbbf24;
+	--warn-soft: rgba(251, 191, 36, 0.13);
+	--danger: #f87171;
+	--danger-soft: rgba(248, 113, 113, 0.14);
+
+	--cipher: #56627a;
+	--cipher-soft: rgba(86, 98, 122, 0.22);
+	--reveal: #2dd4bf;
+	--reveal-soft: rgba(45, 212, 191, 0.13);
+
+	--mandate-active: #34d399;
+	--mandate-active-soft: rgba(52, 211, 153, 0.13);
+	--mandate-dark: #6b7892;
+	--mandate-dark-soft: rgba(107, 120, 146, 0.18);
+
+	--shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5);
+	--shadow-pop: 0 10px 36px rgba(0, 0, 0, 0.55);
+}
+
+* {
+	border-color: var(--line);
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: var(--canvas);
+	color: var(--ink);
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* Tabular monospaced numerals for all money/figures (PRD §8). */
+.tnum {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-feature-settings: 'tnum' 1;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+}
+
+@layer components {
+	.card {
+		@apply rounded-2xl border border-line bg-card shadow-card;
+	}
+	.card-raised {
+		@apply rounded-2xl border border-line bg-raised shadow-card;
+	}
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+	}
+	.btn-primary {
+		@apply btn bg-accent text-white hover:bg-accent-ink;
+	}
+	.btn-secondary {
+		@apply btn bg-secondary text-white hover:opacity-90;
+	}
+	.btn-ghost {
+		@apply btn border border-line bg-transparent text-ink-soft hover:bg-surface;
+	}
+	.btn-danger {
+		@apply btn bg-danger text-white hover:opacity-90;
+	}
+	.input {
+		@apply w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-accent-line focus:ring-2 focus:ring-accent-soft;
+	}
+	.label {
+		@apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-muted;
+	}
+	.eyebrow {
+		@apply text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted;
+	}
+	.pill {
+		@apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium;
+	}
+	.cipher-blocks {
+		@apply font-mono text-cipher;
+		letter-spacing: 0.14em;
+		user-select: none;
+	}
+}
+
+/* The hero motif: encrypted shimmer -> revealed pop. */
+@keyframes cipher-shimmer {
+	0% {
+		opacity: 0.5;
+	}
+	50% {
+		opacity: 0.95;
+	}
+	100% {
+		opacity: 0.5;
+	}
+}
+.cipher-live {
+	animation: cipher-shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes reveal-pop {
+	0% {
+		opacity: 0;
+		transform: translateY(3px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.reveal-pop {
+	animation: reveal-pop 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cipher-live,
+	.reveal-pop {
+		animation: none;
+	}
+}

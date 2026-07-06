@@ -1,0 +1,7 @@
+{
+	"useTabs": true,
+	"singleQuote": true,
+	"printWidth": 110,
+	"trailingComma": "all",
+	"plugins": ["@ianvs/prettier-plugin-sort-imports"]
+}
